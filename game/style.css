@@ -35,7 +35,7 @@ aside { width: 368px; display: flex; flex-direction: column; gap: 7px; }
 .panel-head h3 { font-size: 15px; letter-spacing: 2px; }
 .chart-panel .panel-head span { font-weight: bold; }
 .panel-note { font-style: italic; font-size: 12px; margin-top: 3px; opacity: .85; }
-#chart { display: block; margin-top: 4px; }
+#chart { display: block; margin: 4px auto 0; width: 100%; max-width: 342px; height: auto; }
 
 .race-row { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
 .race-name { width: 42px; font-size: 13px; font-weight: bold; }

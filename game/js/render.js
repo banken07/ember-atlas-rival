@@ -239,7 +239,7 @@ function drawPanels() {
       : S.keysHeld > 0 ? `Unseal the next gate with your ember key · ${m.gates.length - S.gatesOpen} sealed gate to the Dawn Gate`
       : `Chart the ash · gate ${S.gatesOpen}/${m.gates.length} open · find the next ember key · ${m.gates.length - S.gatesOpen} sealed gate to the Dawn Gate`;
   $('objective').textContent = objective;
-  $('hudTime').textContent = G.fmtTime(S.seconds);
+  $('hudTime').textContent = G.fmtTime(S.won && S.finalSeconds != null ? S.finalSeconds : S.seconds);
   $('hudMoves').textContent = S.moves;
   $('hudScore').textContent = G.score();
   $('chartPct').textContent = `${S.chartPct}% charted`;

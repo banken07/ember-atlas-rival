@@ -74,7 +74,7 @@ const S = {
   mode: 'campaign', district: 0, difficulty: 'standard', algorithm: 'backtracker',
   maze: null, player: null, rival: null, wardens: [], boss: null,
   explored: new Set(), rivalChart: new Set(), oil: 100, hearts: 3,
-  moves: 0, seconds: 0, keysHeld: 0, gatesOpen: 0, embersGot: 0,
+  moves: 0, seconds: 0, finalSeconds: null, keysHeld: 0, gatesOpen: 0, embersGot: 0,
   parts: {}, message: '', hintPath: null, hintUsed: false, damage: 0,
   paused: false, over: false, won: false, graceUntil: 0, checkpoint: null,
   event: null, nextEventAt: 40, ghostRun: null, ghostOn: true, recording: [],
@@ -146,7 +146,7 @@ function startDistrict(district, custom) {
   S.explored = new Set(); S.rivalChart = new Set();
   S.oil = 100 + 30 * upLvl('tank');
   S.hearts = DIFFS[S.difficulty].hearts + upLvl('heart');
-  S.moves = 0; S.seconds = 0; S.keysHeld = 0; S.gatesOpen = 0; S.embersGot = 0;
+  S.moves = 0; S.seconds = 0; S.finalSeconds = null; S.keysHeld = 0; S.gatesOpen = 0; S.embersGot = 0;
   S.parts = {}; S.hintPath = null; S.hintUsed = false; S.damage = 0;
   S.paused = false; S.over = false; S.won = false; S.event = null;
   S.nextEventAt = 40; S.recording = [{ ...m.start }];
@@ -414,6 +414,7 @@ function fireEvent(type) {
 /* ---------- win / lose ---------- */
 function winDistrict() {
   S.won = true;
+  S.finalSeconds = S.seconds;
   const m = S.maze;
   addScore('Clear bonus', 500);
   const parBonus = Math.max(0, Math.round((S.parSeconds() - S.seconds) * 2 * (1 + 0.15 * upLvl('boots'))));
@@ -456,7 +457,7 @@ function winDistrict() {
     <div class="overlay-card">
       <h2>THE DAWN GATE OPENS</h2>
       <p class="sub">${m.name} — charted on ${DIFFS[S.difficulty].label}. ${raceText}</p>
-      <p class="sub">Time ${fmtTime(S.seconds)} · Moves ${S.moves} · Embers ${S.embersGot}/${m.embers.length} · Chart ${S.chartPct}%</p>
+      <p class="sub">Time ${fmtTime(S.finalSeconds)} · Moves ${S.moves} · Embers ${S.embersGot}/${m.embers.length} · Chart ${S.chartPct}%</p>
       <p class="big-score">Score <strong>${score()}</strong> · par ${m.parMoves} moves · ${fmtTime(S.parSeconds())}</p>
       <div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)} <span style="font-size:17px">total ★ ${totalStars()}/36</span></div>
       ${doneQuests.length ? `<p class="sub">Quests done: ${doneQuests.join(' · ')}</p>` : ''}
