@@ -1,0 +1,1 @@
+{"description":"EMBER ATLAS II — Rival of the Ashen Maze. A fog-of-war maze race against a rival AI cartographer.","license":"MIT","name":"ember-atlas-rival","private":true,"scripts":{"dossier":"node main.ts","start":"node serve.ts"},"type":"module","version":"1.0.0"}

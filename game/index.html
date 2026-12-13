@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBER ATLAS II — Rival of the Ashen Maze</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>EMBER ATLAS II</h1>
+    <p>Rival of the Ashen Maze</p>
+  </div>
+  <div class="district-head">
+    <h2 id="districtName">District I · Kiln Rows</h2>
+    <p id="objective">Chart the ash · find the ember key</p>
+  </div>
+  <div class="hud">
+    <div class="hud-box"><span>TIME</span><strong id="hudTime">0:00</strong></div>
+    <div class="hud-box"><span>MOVES</span><strong id="hudMoves">0</strong></div>
+    <div class="hud-box"><span>SCORE</span><strong id="hudScore" class="score">0</strong></div>
+  </div>
+</header>
+
+<main>
+  <section class="board-wrap">
+    <canvas id="board" width="872" height="648"></canvas>
+    <div id="eventBanner" class="event-banner hidden"></div>
+    <div id="toast" class="toast hidden"></div>
+
+    <div id="overlay" class="overlay hidden"></div>
+
+    <div id="editorPanel" class="editor-panel hidden">
+      <h3>Level Editor</h3>
+      <p>Click a wall to toggle it. Click a cell with a tool to place start, exit, key or gate.</p>
+      <div class="editor-tools">
+        <button data-tool="wall" class="tool active">Wall</button>
+        <button data-tool="start" class="tool">Start</button>
+        <button data-tool="exit" class="tool">Exit</button>
+        <button data-tool="key" class="tool">Key</button>
+        <button data-tool="gate" class="tool">Gate</button>
+      </div>
+      <p id="editorStatus">Solver: not checked yet.</p>
+      <div class="editor-actions">
+        <button id="editorValidate">Validate solvable</button>
+        <button id="editorPlay">Play custom</button>
+        <button id="editorShare">Copy seed string</button>
+        <button id="editorClose">Close editor</button>
+      </div>
+      <input id="editorSeed" type="text" placeholder="Paste a seed string to load a custom maze">
+      <button id="editorLoad">Load seed string</button>
+    </div>
+  </section>
+
+  <aside>
+    <section class="panel chart-panel">
+      <div class="panel-head"><h3>THE ATLAS CHART</h3><span id="chartPct">0% charted</span></div>
+      <canvas id="chart" width="368" height="86"></canvas>
+      <p class="panel-note">Teal trail = Sable, your rival.</p>
+    </section>
+
+    <section class="panel race-panel">
+      <div class="panel-head"><h3>THE RACE</h3><span id="raceVerdict">neck and neck</span></div>
+      <div class="race-row"><span class="race-name you">You</span>
+        <div class="race-bar"><div id="raceYou" class="race-fill you"></div></div>
+        <span id="raceYouPct" class="race-pct">0%</span></div>
+      <div class="race-row"><span class="race-name rival">Rival</span>
+        <div class="race-bar"><div id="raceRival" class="race-fill rival"></div></div>
+        <span id="raceRivalPct" class="race-pct">0%</span></div>
+      
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h3>THE EXPEDITION</h3><span id="parLabel">par 0 moves</span></div>
+      <div class="oil-row"><span>Lantern oil</span>
+        <div class="oil-bar"><div id="oilFill"></div></div><span id="oilNum">100</span></div>
+      <ul class="stats">
+        <li id="statKeys">Keys 0 held · 1 hidden · Gates 0/1 open</li>
+        <li id="statEmbers">Embers 0 / 10 (+100 each) · bank 0</li>
+        <li id="statHearts">Hearts 3 / 3 · Standard</li>
+      </ul>
+      <p id="scoreBreakdown" class="breakdown">Score 0</p>
+      <p id="featsLine" class="feats-line">Feats 0/24 · Stars 0/36</p>
+      <p id="message" class="message">The ash is quiet. Chart it before Sable does.</p>
+      <div class="selectors">
+        <div><span class="sel-label">Difficulty</span>
+          <button class="diff" data-diff="calm">Calm</button>
+          <button class="diff active" data-diff="standard">Standard</button>
+          <button class="diff" data-diff="tempest">Tempest</button></div>
+        <div><span class="sel-label">Algorithm</span>
+          <button class="algo active" data-algo="backtracker">Backtracker</button>
+          <button class="algo" data-algo="prim">Prim's</button>
+          <button class="algo" data-algo="wilson">Wilson's</button></div>
+      </div>
+      <p class="keys-help">WASD/arrows step · click neighbour · H hint · F feats · U upgrades · Space strike · P pause · R restart · N next</p>
+      <div class="buttons">
+        <button id="btnHint">Hint</button>
+        <button id="btnFeats">Feats</button>
+        <button id="btnUpgrades">Upgrades</button>
+        <button id="btnEditor">Editor</button>
+        <button id="btnRestart">Restart</button>
+        <button id="btnNext">Next district</button>
+      </div>
+      <div class="buttons modes">
+        <button id="btnDaily">Daily seed</button>
+        <button id="btnEndless">Endless</button>
+        <button id="btnCampaign">Campaign</button>
+        <button id="btnGhost">Ghost: on</button>
+      </div>
+    </section>
+
+    <section class="panel quest-panel">
+      <div class="panel-head"><h3>DISTRICT QUESTS</h3><span id="questTotal">0/36 done</span></div>
+      <ul id="questList" class="quest-list"></ul>
+    </section>
+  </aside>
+</main>
+
+<script src="js/maze.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script src="js/render.js"></script>
+</body>
+</html>
